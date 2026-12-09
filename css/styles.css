@@ -381,6 +381,11 @@ body {
   margin-top: var(--spacing-xs);
 }
 
+.tip-content ol {
+  margin-top: var(--spacing-xs);
+  padding-inline-start: var(--spacing-lg);
+}
+
 .tip-images {
   display: flex;
   gap: 12px;
