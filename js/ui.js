@@ -229,4 +229,44 @@ handleSingleConvert() {
 let ui;
 document.addEventListener('DOMContentLoaded', () => {
   ui = new ConverterUI();
+
+  let closePreview;
+  for (const preview of document.querySelectorAll('.tip-preview')) {
+    const button = preview.querySelector('.tip-preview-button');
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+
+    const close = () => {
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      closePreview = undefined;
+    };
+
+    const open = () => {
+      closePreview?.();
+      panel.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      closePreview = close;
+    };
+
+    preview.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') open();
+    });
+    preview.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !panel.hidden) close();
+    });
+    button.addEventListener('click', () => {
+      if (panel.hidden) open();
+      else close();
+    });
+    button.addEventListener('blur', () => {
+      if (!panel.hidden && !preview.matches(':hover')) close();
+    });
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!event.target.closest('.tip-preview')) closePreview?.();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closePreview?.();
+  });
 });

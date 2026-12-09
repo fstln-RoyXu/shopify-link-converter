@@ -374,7 +374,12 @@ body {
 }
 
 .tip-content {
+  flex: 1;
   min-width: 0;
+}
+
+.tip-content > strong {
+  font-size: 1rem;
 }
 
 .tip-content p {
@@ -386,16 +391,92 @@ body {
   padding-inline-start: var(--spacing-lg);
 }
 
-.tip-images {
-  display: flex;
-  gap: 12px;
-  margin-top: var(--spacing-sm);
-  flex-wrap: wrap;
-  align-items: flex-start;
+.tip-content li {
+  position: relative;
+}
+
+.tip-preview {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.tip-preview-button {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--primary-hover);
+  font: 600 0.625rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tip-preview-button span {
+  display: grid;
+  place-items: center;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transform: translateY(-1px);
+}
+
+.tip-preview-button:focus-visible {
+  outline: none;
+}
+
+.tip-preview-button:focus-visible span {
+  outline: 2px solid var(--primary-hover);
+  outline-offset: 2px;
+}
+
+.tip-preview-panel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  z-index: 2;
+  min-width: min(16rem, 100%);
+  max-width: 100%;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  box-shadow: var(--shadow-lg);
+}
+
+.tip-preview-panel::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  height: var(--spacing-xs);
+}
+
+#select-page-preview {
+  inset-block-start: auto;
+  inset-block-end: 100%;
+  width: min(36rem, 100%);
+}
+
+#select-page-preview::before {
+  inset-block-start: 100%;
+  inset-block-end: auto;
+}
+
+.tip-images:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+  gap: var(--spacing-sm);
+  width: min(32rem, 100%);
 }
 
 .tip-images img {
-  max-width: min(240px, 100%);
+  display: block;
+  width: 100%;
   height: auto;
   border-radius: 4px;
   border: 1px solid var(--border);
